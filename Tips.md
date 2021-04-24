@@ -1,0 +1,1 @@
+I highly commented the Config file in this repo to explain what each constant of Ramsete is and how it affects the path.
