@@ -12,4 +12,6 @@ If you have 2 ramsete paths going from driving forwards to driving backwards, it
 
 Ramsete does **not** have accumulative error. If you have multiple ramsete paths running in a row, as long as wheels don't slip and gyro hasn't drifted too much, when you ask the robot to be at a specific point away from the origin, that is **not** relative to where the last path ended up.
 
-_Copied from comments in this repo's setVoltage method in DriveBase.java_ -> ArbFF accepts a value from -1 to 1. This is a percentage output to apply. It considers 100% (or a value of 1) to be the voltage coming into the TalonSRX. So to give the motor the voltage calculated from SimpleMotorFeedforward, SimpleMotorFeedforward's value is divided by the bus voltage, then the talon multiplies it by the bus voltage. Because it is done this way, it means VoltageCompensation should NOT be on since it will conflict.
+_Copied from comments in this repo's setVelocity method in DriveBase.java_ -> ArbFF accepts a value from -1 to 1. This is a percentage output to apply. It considers 100% (or a value of 1) to be the voltage coming into the TalonSRX. So to give the motor the voltage calculated from SimpleMotorFeedforward, SimpleMotorFeedforward's value is divided by the bus voltage, then the talon multiplies it by the bus voltage. Because it is done this way, it means VoltageCompensation should NOT be on since it will conflict.
+
+Acceleration is **SUPER IMPORTANT** to deal with when the mechanism has a lot of inertia. A robot drivetrain has over 120 lbs of inertia!
