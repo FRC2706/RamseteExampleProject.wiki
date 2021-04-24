@@ -1,1 +1,3 @@
 I highly commented the Config file in this repo to explain what each constant of Ramsete is and how it affects the path.
+
+If you are very confined in space and don't want to hit walls but trying a path for the first? Put the max acceleration to 0.5 m/s/s. This will make the robot drive very controllable and give you plenty of time to hit disable. Note that if you hit disable while it has a high velocity, I've seen the robot travel 5 meters from inertia alone. Turning on brake mode will stop this from happening.
