@@ -1,3 +1,13 @@
 I highly commented the Config file in this repo to explain what each constant of Ramsete is and how it affects the path.
 
-If you are very confined in space and don't want to hit walls but trying a path for the first? Put the max acceleration to 0.5 m/s/s. This will make the robot drive very controllable and give you plenty of time to hit disable. Note that if you hit disable while it has a high velocity, I've seen the robot travel 5 meters from inertia alone. Turning on brake mode will stop this from happening.
+If you are very confined in space and don't want to hit walls but trying a path for the first? Put the max acceleration to 0.5 m/s/s. This will make the robot drive very controllable and give you plenty of time to hit disable. 
+
+If you hit disable while it has a high velocity, I've seen the robot travel 5 meters from inertia alone. Turning on brake mode will stop this from happening.
+
+Trajectories can start and end with velocities! You can tell a trajectory to end at a specific velocity and switch into another piece of auto code without having to go down to a velocity of 0.
+
+There are some TrajectoryConstraints that can force the robot to reduce its speed in given areas. May be useful if you plan to use sensors in a given area. Slowing down a specific area also gives the robot more time to compensate for any error.
+
+If you have 2 ramsete paths going from driving forwards to driving backwards, it will plan a path that decelerates to 0 m/s. That means it will ask for voltages below 5 volts. But we want to apply a much higher voltage to make it switch directions faster. To get around this, tell the first trajectory to end with some velocity (either max velocity or slightly lower) and tell the second trajectory to start with a velocity of 0. This way the RamseteController will see some error when the second path starts and ask for more than 5 volts to be applied to compensate.
+
+Ramsete does **not** have accumulative error. If you have multiple ramsete paths running in a row, as long as wheels don't slip and gyro hasn't drifted too much, when you ask the robot to be at a specific point away from the origin, that is **not** relative to where the last path ended up.
